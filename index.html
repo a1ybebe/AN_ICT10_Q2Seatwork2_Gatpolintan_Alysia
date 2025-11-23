@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GWA Calculator</title>
+    <link rel="stylesheet" 
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color:#C1E1C1;
+            background-image: url('green.jpg');
+            font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; 
+        }
+
+        .first {
+            background-color: #E2A3B7;
+            width: 1330px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            border: 5px solid #40826D; 
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #FFE7EE;
+            border: 5px solid #40826D; 
+            padding: 20px; 
+        }
+
+        .btn-primary {
+            background-color: #5F8575;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .mb-3 label {
+            color: #454B1B;
+        }
+
+        .translucent-text {
+            color: rgba(0, 0, 0, 0.5);
+            font-size: smaller;
+            text-align: center;
+        }
+
+        #result {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            white-space: pre-line; /* preserve line breaks */
+        }
+    </style>
+</head>
+
+<body>
+ <div class="first">  
+    <h2 class="text-center"><b>⋆ ˚｡⋆୨Find Your General Average୧⋆ ˚｡⋆</b></h2>
+    <h6 class="text-center">Do you want to know your GWA? Use this calculator!</h6>
+ </div><br>
+
+<div class="container">
+    <h5><b>Student Information</b></h5>
+    <div class="mb-3">
+        <label>First Name:</label>
+        <input type="text" class="form-control" id="fname" placeholder="Enter first name" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Last Name:</label>
+        <input type="text" class="form-control" id="lname" placeholder="Enter last name" required>
+    </div>
+
+    <h5><b>Grades Input</b></h5>
+    <div class="mb-3">
+        <label>Math:</label>
+        <input type="number" class="form-control grade" id="math" placeholder="Enter math grade" required>
+    </div>
+    <div class="mb-3">
+        <label>English:</label>
+        <input type="number" class="form-control grade" id="english" placeholder="Enter english grade" required>
+    </div>
+    <div class="mb-3">
+        <label>Science:</label>
+        <input type="number" class="form-control grade" id="science" placeholder="Enter science grade" required>
+    </div>
+    <div class="mb-3">
+        <label>Filipino:</label>
+        <input type="number" class="form-control grade" id="filipino" placeholder="Enter filipino grade" required>
+    </div>
+    <div class="mb-3">
+        <label>Social Studies:</label>
+        <input type="number" class="form-control grade" id="social" placeholder="Enter social studies grade" required>
+    </div>
+
+    <button id="calcBtn" class="btn btn-primary">Calculate Average</button>
+
+    <div id="result"></div>
+</div>
+
+<p class="translucent-text">
+ <b>Link of background picture from Pinterest:
+    <a href="https://pin.it/5LIwgCn6c" target="_blank" style="color:#9f1463; text-decoration:none;">
+     https://pin.it/5LIwgCn6c
+    </a>
+ </b>
+</p>
+
+<script>
+    document.getElementById("calcBtn").addEventListener("click", function() {
+        // List of subjects
+        const subjects = ["math", "english", "science", "filipino", "social"];
+        // Tuple of units
+        const units = [3, 3, 3, 2, 2];
+
+        let totalWeighted = 0;
+        let totalUnits = 0;
+        let gradesSummary = [];
+
+        const fname = document.getElementById("fname").value.trim();
+        const lname = document.getElementById("lname").value.trim();
+
+        if(fname === "" || lname === "") {
+            document.getElementById("result").innerText = "Please enter your full name!";
+            return;
+        }
+
+        for(let i=0; i<subjects.length; i++) {
+            const gradeInput = document.getElementById(subjects[i]).value;
+            if(gradeInput === "") {
+                document.getElementById("result").innerText = "Please enter all grades!";
+                return;
+            }
+            const grade = parseFloat(gradeInput);
+            if(isNaN(grade)) {
+                document.getElementById("result").innerText = "Please enter valid numeric grades!";
+                return;
+            }
+            gradesSummary.push({subject: subjects[i], grade: grade, unit: units[i]});
+            totalWeighted += grade * units[i];
+            totalUnits += units[i];
+        }
+
+        const gwa = (totalWeighted / totalUnits).toFixed(2);
+
+        // Display result nicely
+        let resultText = `Student: ${fname} ${lname}\nGeneral Weighted Average (GWA): ${gwa}\n\nSummary of Grades:\n`;
+        gradesSummary.forEach(item => {
+            resultText += `${item.subject.toUpperCase()} - Grade: ${item.grade}, Units: ${item.unit}\n`;
+        });
+
+        document.getElementById("result").innerText = resultText;
+    });
+</script>
+
+</body>
+</html>
